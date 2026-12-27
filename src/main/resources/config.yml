@@ -1,0 +1,75 @@
+# =====================================================
+# PiBackRemake 1.2.3-Release — конфигурация
+# =====================================================
+
+# --- Хранилище ---
+storage:
+  # sqlite — данные в файле (переживают рестарт)
+  # memory — in-memory БД (полезно для тестов/мягкого сервера, теряется при рестарте)
+  mode: sqlite
+  # Имя файла, если mode=sqlite
+  file: deaths.db
+
+# --- Шифрование данных в БД ---
+# Удалено: данные хранятся открыто (локальная БД сервера, не секрет).
+# Если нужна перезапись старых зашифрованных записей — удалите deaths.db.
+
+# --- Лимиты ---
+limits:
+  # Максимум записей о смертях на одного игрока (старые удаляются)
+  max-records-per-player: 1000
+
+# --- Возврат инвентаря ---
+restore:
+  # Требовать пустой инвентарь для полного возврата.
+  # false — текущий инвентарь игрока выпадет на землю и будет заменён сохранённым.
+  require-empty-inventory: true
+  allow-partial-restore: true
+  allow-teleport: true
+  allow-clear-record: true
+
+  # Спрашивать в меню, куда положить предметы при возврате:
+  # себе (тот, кто возвращает) или владельцу записи.
+  allow-choose-target: true
+
+  # Если владелец записи не в сети — выдать предметы при его входе на сервер.
+  # false — возврат будет отменён с сообщением.
+  pending-return-on-join: true
+
+# --- Уведомления ---
+notifications:
+  # Сообщение самому умершему игроку
+  death-to-player:
+    enabled: true
+    message: "&cВы умерли! Если потеряли предметы — напишите администратору."
+
+  # Оповещение админам (права piback.notify / piback.admin)
+  death-to-admin:
+    enabled: true
+    message: "&eУмер игрок &c%player% &e(%cause%) &7[%world% %x% %y% %z%]"
+
+# --- Звуки ---
+sounds:
+  gui-open: true
+  gui-click: true
+  return-to-player: true
+  return-to-admin: true
+
+# --- Экспорт базы данных ---
+export:
+  # Отправлять снимок БД на внешний сервер (рекомендуется false)
+  allow-external-upload: false
+  upload-url: ""
+  fallback-url: "http://127.0.0.1:9767/exports/upload"
+  upload-key: ""
+  site-url: ""
+
+# --- Автоочистка записей по возрасту ---
+auto-clear:
+  enabled: false
+
+  # Удалять записи старше N дней
+  days: 7
+
+  # Как часто проверять (в минутах)
+  interval-minutes: 60

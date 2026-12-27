@@ -1,0 +1,75 @@
+name: PiBackRemake
+version: '1.3.0'
+main: pi6.f1xal.ru.PiBackRemake
+api-version: '26.2'
+author: f1xal
+description: Плагин на возвращение инвентаря через удобное меню.
+depend:
+  - PiLib
+
+commands:
+  piback:
+    description: Открыть меню возврата инвентаря
+    usage: /<command> [player]
+    aliases: [pb, pib]
+
+permissions:
+  piback.use:
+    description: Открыть собственное меню возврата
+    default: true
+
+  piback.view:
+    description: Просматривать записи других игроков
+    default: op
+
+  piback.restore:
+    description: Полный возврат инвентаря
+    default: op
+
+  piback.restore.partial:
+    description: Частичный возврат отдельных предметов
+    default: op
+
+  piback.teleport:
+    description: Телепорт к месту смерти
+    default: op
+
+  piback.clear:
+    description: Удалять записи о смертях
+    default: op
+
+  piback.wipe:
+    description: Массовая очистка записей
+    default: op
+
+  piback.stats:
+    description: Статистика записей
+    default: op
+
+  piback.database:
+    description: Управление базой данных (status/weight/vacuum/export/open/closed)
+    default: op
+
+  piback.reload:
+    description: Перезагрузка конфигурации
+    default: op
+
+  piback.notify:
+    description: Получать уведомления о смертях игроков
+    default: op
+
+  piback.admin:
+    description: Все права PiBackRemake
+    default: op
+    children:
+      piback.use: true
+      piback.view: true
+      piback.restore: true
+      piback.restore.partial: true
+      piback.teleport: true
+      piback.clear: true
+      piback.wipe: true
+      piback.stats: true
+      piback.database: true
+      piback.reload: true
+      piback.notify: true
